@@ -1,6 +1,6 @@
 package com.so2helper.app.ui.components
 
-import androidx.compose.animation.animateFloatAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -50,6 +50,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -172,15 +173,14 @@ fun OutlineGlowButton(text: String, icon: ImageVector, onClick: () -> Unit, modi
   }
 }
 
-private fun Modifier.shadowGlow(elevation: Dp, color: Color): Modifier = this.then(
-  Modifier.graphicsLayer {
-    shadowElevation = elevation.toPx()
-    shape = RoundedCornerShape(16.dp)
-    ambientColor = color.copy(alpha = 0.5f)
+private fun Modifier.shadowGlow(elevation: Dp, color: Color): Modifier =
+  this.shadow(
+    elevation = elevation,
+    shape = RoundedCornerShape(16.dp),
+    clip = false,
+    ambientColor = color.copy(alpha = 0.5f),
     spotColor = color.copy(alpha = 0.7f)
-    clip = false
-  }
-)
+  )
 
 @Composable
 fun NeonSwitchRow(icon: ImageVector, title: String, subtitle: String? = null, checked: Boolean, enabled: Boolean = true, onCheckedChange: ((Boolean) -> Unit)?) {

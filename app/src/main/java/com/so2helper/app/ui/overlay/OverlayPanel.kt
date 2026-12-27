@@ -188,6 +188,7 @@ fun PanelContent(
   maxHeight: Dp, events: SharedFlow<MatchEvent>, actions: OverlayActions
 ) {
   val hc = LocalHighContrast.current
+  val leader = match.leader
   val teams = LocalTeamColors.current
   val primary = MaterialTheme.colorScheme.primary
 
@@ -257,13 +258,13 @@ fun PanelContent(
         if (settings.isVisible(CardId.SCORE)) {
           PanelCard(Icons.Rounded.EmojiEvents, "Счёт") {
             Row(verticalAlignment = Alignment.CenterVertically) {
-              ScoreSide(Team.T, match.scoreT, teams.t, match.leader == Team.T, Modifier.weight(1f), actions)
+              ScoreSide(Team.T, match.scoreT, teams.t, leader == Team.T, Modifier.weight(1f), actions)
               Text(":", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = So2TextMid, modifier = Modifier.padding(horizontal = 6.dp))
-              ScoreSide(Team.CT, match.scoreCT, teams.ct, match.leader == Team.CT, Modifier.weight(1f), actions)
+              ScoreSide(Team.CT, match.scoreCT, teams.ct, leader == Team.CT, Modifier.weight(1f), actions)
             }
-            if (match.leader != null) {
-              Text("Лидирует: ${match.leader.label}", fontSize = 11.sp, fontWeight = FontWeight.Bold,
-                color = if (match.leader == Team.T) teams.t else teams.ct,
+            if (leader != null) {
+              Text("Лидирует: ${leader.label}", fontSize = 11.sp, fontWeight = FontWeight.Bold,
+                color = if (leader == Team.T) teams.t else teams.ct,
                 modifier = Modifier.fillMaxWidth().padding(top = 4.dp), textAlign = TextAlign.Center)
             }
           }

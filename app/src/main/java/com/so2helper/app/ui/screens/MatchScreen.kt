@@ -88,6 +88,7 @@ fun MatchScreen(vm: MainViewModel) {
   val settings by vm.settings.collectAsStateWithLifecycle()
   val teams = LocalTeamColors.current
   var sortByKills by rememberSaveable { mutableStateOf(true) }
+  val leader = match.leader
   var editing by remember { mutableStateOf<PlayerStat?>(null) }
   var showDialog by remember { mutableStateOf(false) }
 
@@ -102,14 +103,14 @@ fun MatchScreen(vm: MainViewModel) {
           Text("Раунд ${match.roundNumber}", style = MaterialTheme.typography.labelMedium, fontFamily = FontFamily.Monospace, color = So2TextMid)
         })
         Row(verticalAlignment = Alignment.CenterVertically) {
-          TeamPanel(Team.T, match.scoreT, teams.t, match.leader == Team.T, Modifier.weight(1f), { vm.addScore(Team.T, -1) }, { vm.addScore(Team.T, 1) })
+          TeamPanel(Team.T, match.scoreT, teams.t, leader == Team.T, Modifier.weight(1f), { vm.addScore(Team.T, -1) }, { vm.addScore(Team.T, 1) })
           Text(":", fontSize = 30.sp, fontWeight = FontWeight.Black, color = So2TextMid, modifier = Modifier.padding(horizontal = 8.dp))
-          TeamPanel(Team.CT, match.scoreCT, teams.ct, match.leader == Team.CT, Modifier.weight(1f), { vm.addScore(Team.CT, -1) }, { vm.addScore(Team.CT, 1) })
+          TeamPanel(Team.CT, match.scoreCT, teams.ct, leader == Team.CT, Modifier.weight(1f), { vm.addScore(Team.CT, -1) }, { vm.addScore(Team.CT, 1) })
         }
-        if (match.leader != null) {
+        if (leader != null) {
           Spacer(Modifier.height(6.dp))
-          Text("Лидирует: ${match.leader.label}", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
-            color = if (match.leader == Team.T) teams.t else teams.ct, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+          Text("Лидирует: ${leader.label}", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
+            color = if (leader == Team.T) teams.t else teams.ct, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
         }
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
