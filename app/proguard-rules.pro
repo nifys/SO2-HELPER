@@ -1,0 +1,1 @@
+-keepclassmembers enum com.so2helper.app.models.** { *; }

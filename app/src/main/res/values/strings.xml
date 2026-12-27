@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">SO2 HELPER</string>
+  <string name="notif_title">SO2 HELPER</string>
+  <string name="notif_text">Плавающая панель активна</string>
+  <string name="notif_stop">Стоп</string>
+  <string name="notif_channel">Плавающая панель</string>
+</resources>
